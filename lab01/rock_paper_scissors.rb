@@ -24,7 +24,7 @@ def print_stats(stats)
        "нічиїх #{stats[:draw]} | раундів #{stats[:rounds]}"
 end
 
-def play_game
+def play_rps
   stats = { player: 0, computer: 0, draw: 0, rounds: 0 }
 
   loop do
@@ -64,4 +64,4 @@ def play_game
   print_stats(stats)
 end
 
-play_game if __FILE__ == $PROGRAM_NAME
+play_rps if __FILE__ == $PROGRAM_NAME

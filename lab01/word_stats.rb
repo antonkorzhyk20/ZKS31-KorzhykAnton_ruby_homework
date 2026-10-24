@@ -10,7 +10,7 @@ def word_stats(text)
   }
 end
 
-if __FILE__ == $PROGRAM_NAME
+def run_word_stats
   print "Введіть рядок тексту: "
   text = gets.to_s.chomp
 
@@ -24,3 +24,5 @@ if __FILE__ == $PROGRAM_NAME
     puts "Унікальних слів: #{stats[:unique]}"
   end
 end
+
+run_word_stats if __FILE__ == $PROGRAM_NAME
