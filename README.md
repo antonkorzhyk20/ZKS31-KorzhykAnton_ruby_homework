@@ -21,7 +21,7 @@
 | 2 | Пиріг із родзинками | ✅ Виконано | [lab02](./lab02) |
 | 3 | Гра «Судоку» | ✅ Виконано | [lab03](./lab03) |
 | 4 | Гра «Морський бій» | ✅ Виконано | [lab04](./lab04) |
-| 5 | Expense Tracker | 🚧 У процесі виконання | — |
+| 5 | Expense Tracker | ✅ Виконано | [lab05](./lab05) |
 
 **Позначення статусів:**
 
@@ -53,17 +53,28 @@ ZKS31-KorzhykAnton_ruby_homework/
 │   ├── sudoku.rb
 │   ├── puzzles.rb
 │   └── test_sudoku.rb
-└── lab04/
+├── lab04/
+│   ├── README.md
+│   ├── main.rb
+│   ├── game.rb
+│   ├── board.rb
+│   ├── ship.rb
+│   ├── computer_player.rb
+│   ├── coordinates.rb
+│   ├── errors.rb
+│   ├── statistics.rb
+│   └── test_battleship.rb
+└── lab05/
     ├── README.md
     ├── main.rb
-    ├── game.rb
-    ├── board.rb
-    ├── ship.rb
-    ├── computer_player.rb
-    ├── coordinates.rb
+    ├── console.rb
+    ├── tracker.rb
+    ├── storage.rb
+    ├── expense.rb
     ├── errors.rb
-    ├── statistics.rb
-    └── test_battleship.rb
+    ├── sample_import.json
+    ├── sample_import_invalid.json
+    └── test_expense_tracker.rb
 ```
 
 ## Як запустити програму
@@ -85,7 +96,7 @@ ruby main.rb
 
 У `lab01` кожне завдання також можна запустити окремо — див. [lab01/README.md](./lab01/README.md).
 
-Лабораторні роботи 2–4 запускаються так само (`cd lab02`, `cd lab03` або `cd lab04`, потім `ruby main.rb`). Їхні тести запускаються командами `ruby test_cake.rb`, `ruby test_sudoku.rb` і `ruby test_battleship.rb` (бібліотека Minitest входить до складу Ruby).
+Лабораторні роботи 2–5 запускаються так само (`cd lab02` … `cd lab05`, потім `ruby main.rb`). Їхні тести запускаються командами `ruby test_cake.rb`, `ruby test_sudoku.rb`, `ruby test_battleship.rb` і `ruby test_expense_tracker.rb` (бібліотека Minitest входить до складу Ruby).
 
 ## Додаткова інформація
 
@@ -97,6 +108,8 @@ ruby main.rb
 
 Лабораторна робота 4 — консольна гра «Морський бій» проти комп'ютера: класи для поля, кораблів і гри, власні класи помилок, статистика перемог і поразок, що зберігається між запусками — див. [lab04/README.md](./lab04/README.md).
 
+Лабораторна робота 5 — консольна програма Expense Tracker для обліку витрат: додавання, перегляд, фільтр, видалення з підтвердженням, статистика й імпорт із JSON; дані зберігаються в JSON-файлі, а некоректні дані не псують наявні записи — див. [lab05/README.md](./lab05/README.md).
+
 ---
 
-**Останнє оновлення:** 15.11.2026
+**Останнє оновлення:** 19.11.2026
