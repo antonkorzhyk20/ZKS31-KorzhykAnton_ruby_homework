@@ -1,9 +1,6 @@
-# Лабораторна робота 4 — «Морський бій»: статистика перемог і поразок
-
 require "json"
 
 module Battleship
-  # Рахує перемоги й поразки і зберігає їх у файл, щоб вони не зникали між запусками
   class Statistics
     attr_reader :wins, :losses
 
@@ -39,7 +36,7 @@ module Battleship
       @wins = count(data["wins"])
       @losses = count(data["losses"])
     rescue JSON::ParserError, SystemCallError
-      # Пошкоджений або недоступний файл не повинен зупиняти гру — рахуємо з нуля
+      # пошкоджений файл не повинен зупиняти гру
       @wins = 0
       @losses = 0
     end
@@ -50,7 +47,6 @@ module Battleship
       warn "Не вдалося зберегти статистику: #{e.message}"
     end
 
-    # Невід'ємне ціле число з файлу, інакше 0
     def count(value)
       number = Integer(value, exception: false)
       number && number >= 0 ? number : 0

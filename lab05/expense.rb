@@ -1,5 +1,3 @@
-# Лабораторна робота 5 — Expense Tracker: витрата і правила для її полів
-
 require "date"
 require_relative "errors"
 
@@ -8,13 +6,11 @@ module ExpenseTracker
   MAX_DESCRIPTION = 200
   FIELDS = %w[id date amount_in_kopecks category description].freeze
 
-  # 12550 копійок → "125.50"
+  # 12550 → "125.50"
   def self.hryvnias(kopecks)
     format("%d.%02d", kopecks / 100, kopecks % 100)
   end
 
-  # Правила для полів витрати. Кожен метод повертає правильне значення
-  # або кидає ValidationError із поясненням, що не так.
   module Validation
     module_function
 
@@ -30,7 +26,6 @@ module ExpenseTracker
       raise ValidationError, "сума має бути додатним цілим числом копійок, наприклад 12550 (= 125.50 грн)."
     end
 
-    # Рядок «YYYY-MM-DD» → Date. Дата має існувати в календарі (2026-02-30 — ні).
     def date(value)
       match = value.is_a?(String) && value.match(/\A(\d{4})-(\d{2})-(\d{2})\z/)
       raise ValidationError, "дата має бути у форматі YYYY-MM-DD, наприклад 2026-11-19." unless match
@@ -49,7 +44,6 @@ module ExpenseTracker
       raise ValidationError, "категорія має бути однією з: #{CATEGORIES.join(', ')}."
     end
 
-    # Опис без крайніх пробілів: непорожній і не довший за MAX_DESCRIPTION символів
     def description(value)
       raise ValidationError, "опис має бути текстом." unless value.is_a?(String)
 
@@ -62,7 +56,6 @@ module ExpenseTracker
       text
     end
 
-    # Число з консолі: у рядку мають бути лише цифри
     def parse_id(text)
       id(text.match?(/\A\d+\z/) ? text.to_i : nil)
     end
@@ -72,10 +65,7 @@ module ExpenseTracker
     end
   end
 
-  # Одна витрата: дата зберігається як Date, сума — у копійках
   Expense = Struct.new(:id, :date, :amount_in_kopecks, :category, :description, keyword_init: true) do
-    # Створює витрату із запису JSON-файла, перевіривши всі поля.
-    # number — номер запису у файлі, щоб повідомлення про помилку було зрозумілим.
     def self.from_record(record, number)
       raise ValidationError, "запис має бути об'єктом JSON {...}." unless record.is_a?(Hash)
 
@@ -94,7 +84,6 @@ module ExpenseTracker
       raise ValidationError, "запис №#{number}: #{e.message}"
     end
 
-    # Запис для JSON-файла
     def to_record
       { "id" => id, "date" => date.iso8601, "amount_in_kopecks" => amount_in_kopecks,
         "category" => category, "description" => description }

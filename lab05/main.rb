@@ -1,7 +1,4 @@
-# Лабораторна робота 5 — Expense Tracker: облік витрат
-#
-# Запуск: ruby main.rb [файл.json]
-# Без аргументу витрати зберігаються в expenses.json поруч із програмою.
+# Лабораторна робота 5 — Expense Tracker
 
 require_relative "console"
 

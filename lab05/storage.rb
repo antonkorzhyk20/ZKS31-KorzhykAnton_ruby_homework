@@ -1,5 +1,3 @@
-# Лабораторна робота 5 — Expense Tracker: збереження витрат у JSON-файлі
-
 require "json"
 require_relative "expense"
 
@@ -11,16 +9,13 @@ module ExpenseTracker
       @path = path
     end
 
-    # Файлу немає — порожній список. Порожній чи пошкоджений файл або некоректні
-    # записи — StorageError; сам файл при цьому не змінюється.
     def load
       return [] unless File.exist?(@path)
 
       Storage.read(@path)
     end
 
-    # Записує витрати спершу в тимчасовий файл, а потім підміняє ним основний,
-    # щоб збій посеред запису не зіпсував уже збережені дані.
+    # Спершу пишемо в тимчасовий файл, щоб збій посеред запису не зіпсував дані
     def save(expenses)
       temp = "#{@path}.tmp"
       File.write(temp, "#{JSON.pretty_generate(expenses.map(&:to_record))}\n")
@@ -30,7 +25,6 @@ module ExpenseTracker
       raise StorageError, "не вдалося зберегти файл #{@path} (#{e.message})."
     end
 
-    # Читає та перевіряє файл із витратами: основний файл даних або файл для імпорту
     def self.read(path)
       text = File.read(path, mode: "r:BOM|UTF-8")
       raise StorageError, "файл #{path} порожній." if text.scrub.strip.empty?
@@ -56,7 +50,7 @@ module ExpenseTracker
     def remove(temp)
       File.delete(temp) if File.exist?(temp)
     rescue SystemCallError
-      nil # тимчасовий файл не заважає: наступне збереження його перезапише
+      nil
     end
   end
 end

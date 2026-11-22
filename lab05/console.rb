@@ -1,5 +1,3 @@
-# Лабораторна робота 5 — Expense Tracker: консольний інтерфейс
-
 require_relative "tracker"
 
 module ExpenseTracker
@@ -38,8 +36,6 @@ module ExpenseTracker
 
     private
 
-    # Показує меню, доки не оберуть 0. Після помилки показує повідомлення
-    # і повертає до цього ж меню.
     def menu(title, items, back_label)
       loop do
         @output.puts
@@ -174,17 +170,15 @@ module ExpenseTracker
       text.empty? ? nil : Validation.date(text)
     end
 
-    # Читає рядок із консолі. Кінець введення — InputClosed.
     def ask(prompt)
       @output.print prompt
       line = @input.gets
       raise InputClosed if line.nil?
 
-      # Переводимо в UTF-8 і прибираємо пошкоджені символи, щоб дивне введення не зламало програму
+      # приводимо до UTF-8 і прибираємо пошкоджені символи
       line.encode("UTF-8", invalid: :replace, undef: :replace).scrub.strip
     end
 
-    # Таблиця витрат: суми в гривнях із двома цифрами після крапки
     def print_table(list)
       id_width = [list.map { |e| e.id.to_s.length }.max, 2].max
       sum_width = [list.map { |e| ExpenseTracker.hryvnias(e.amount_in_kopecks).length }.max, 9].max

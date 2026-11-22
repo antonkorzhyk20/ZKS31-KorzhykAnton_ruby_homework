@@ -1,4 +1,4 @@
-# Лабораторна робота 4 — «Морський бій»: головне меню
+# Лабораторна робота 4 — гра «Морський бій»
 
 require_relative "game"
 require_relative "statistics"

@@ -1,4 +1,4 @@
-# Лабораторна робота 3 — гра «Судоку»: вибір рівня
+# Лабораторна робота 3 — гра «Судоку»
 
 require_relative "puzzles"
 require_relative "game"

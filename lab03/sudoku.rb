@@ -1,17 +1,10 @@
-# Лабораторна робота 3 — гра «Судоку»: поле і правила
-#
-# Поле — двовимірний масив чисел N×N, 0 — порожня клітинка.
-# Поле 4×4 поділене на блоки 2×2, поле 9×9 — на блоки 3×3.
-
 EMPTY = 0
 
-# Розмір блоку: 2 для поля 4×4, 3 для поля 9×9
 def block_size(board)
   Integer.sqrt(board.size)
 end
 
-# Шукає таке саме число в рядку, стовпці та блоці клітинки (row, col).
-# Повертає, де знайдено повтор (наприклад, «у рядку 2»), або nil.
+# Повертає, де вже є таке число (наприклад, «у рядку 2»), або nil
 def conflict(board, row, col, value)
   size = board.size
   box = block_size(board)
@@ -29,8 +22,7 @@ def conflict(board, row, col, value)
   nil
 end
 
-# Перевіряє хід: row і col — індекси з 0, value — число (0 — очистити клітинку).
-# Повертає текст помилки або nil, якщо хід дозволений.
+# row і col — індекси з 0, value 0 очищає клітинку
 def move_error(board, puzzle, row, col, value)
   size = board.size
   unless row.between?(0, size - 1) && col.between?(0, size - 1)
@@ -49,14 +41,12 @@ def move_error(board, puzzle, row, col, value)
   nil
 end
 
-# Перемога: кожен рядок, стовпець і блок містить усі числа від 1 до N
 def solved?(board)
   expected = (1..board.size).to_a
   groups = board + board.transpose + blocks(board)
   groups.all? { |group| group.sort == expected }
 end
 
-# Усі блоки поля, кожен блок — масив його чисел
 def blocks(board)
   box = block_size(board)
   starts = (0...board.size).step(box).to_a
@@ -65,7 +55,6 @@ def blocks(board)
   end
 end
 
-# Виводить поле: зверху номери стовпців, зліва — рядків, '.' — порожня клітинка
 def print_board(board)
   box = block_size(board)
   border = "  +" + ("-" * (box * 2 + 1) + "+") * box

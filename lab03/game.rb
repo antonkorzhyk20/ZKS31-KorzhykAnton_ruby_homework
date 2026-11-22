@@ -1,15 +1,12 @@
-# Лабораторна робота 3 — гра «Судоку»: ігровий процес
-
 require_relative "sudoku"
 
 PROMPT = "Хід (рядок стовпець число), u — скасувати, h — підказка, q — вихід: "
 
-# Одна партія на вибраному рівні
 def play_sudoku(level)
-  puzzle = level[:puzzle]     # початкові числа, їх змінювати не можна
+  puzzle = level[:puzzle]
   solution = level[:solution]
-  board = puzzle.map(&:dup)   # поле гравця — копія початкового поля
-  history = []                # ходи для скасування: [рядок, стовпець, попереднє число]
+  board = puzzle.map(&:dup)
+  history = [] # [рядок, стовпець, попереднє число]
   stats = { moves: 0, errors: 0, undos: 0, hints: 0 }
 
   print_rules(level[:name], board)
@@ -42,7 +39,7 @@ def play_sudoku(level)
       end
 
       stats[:moves] += 1
-      next unless solved?(board) # перевірка перемоги після кожного ходу
+      next unless solved?(board)
 
       puts
       print_board(board)
@@ -69,15 +66,13 @@ def print_stats(stats)
        "скасувань: #{stats[:undos]}, підказок: #{stats[:hints]}"
 end
 
-# Розбирає введення «рядок стовпець число» і робить хід.
-# Повертає текст помилки або nil, якщо хід зроблено.
 def make_move(board, puzzle, history, input)
   parts = input.split(/[\s,]+/)
   unless parts.size == 3 && parts.all? { |part| part.match?(/\A\d+\z/) }
     return "некоректне введення. Введіть три числа через пробіл: рядок стовпець число."
   end
 
-  row = parts[0].to_i - 1 # індекси масиву починаються з 0
+  row = parts[0].to_i - 1
   col = parts[1].to_i - 1
   value = parts[2].to_i
 
@@ -89,7 +84,6 @@ def make_move(board, puzzle, history, input)
   nil
 end
 
-# Скасовує останній хід гравця
 def undo_move(board, history, stats)
   if history.empty?
     puts "Немає ходів для скасування."
@@ -102,8 +96,7 @@ def undo_move(board, history, stats)
   puts "Хід у клітинці (#{row + 1}, #{col + 1}) скасовано."
 end
 
-# Підказка: спершу вказує на число гравця, яке не веде до розв'язку,
-# інакше називає правильне число для першої порожньої клітинки
+# Спершу вказує на хибне число гравця, інакше — на першу порожню клітинку
 def show_hint(board, solution, stats)
   stats[:hints] += 1
   cells = (0...board.size).to_a.product((0...board.size).to_a)

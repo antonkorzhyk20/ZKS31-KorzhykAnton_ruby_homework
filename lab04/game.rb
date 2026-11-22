@@ -1,5 +1,3 @@
-# Лабораторна робота 4 — «Морський бій»: одна партія гравця проти комп'ютера
-
 require_relative "board"
 require_relative "computer_player"
 
@@ -21,7 +19,7 @@ module Battleship
       @computer = ComputerPlayer.new(random)
     end
 
-    # Грає партію до кінця. Повертає :win, :loss або :quit (гравець вийшов у меню).
+    # Повертає :win, :loss або :quit
     def play
       @output.puts "Кораблі розставлено. Ви стріляєте першим."
       loop do
@@ -36,13 +34,12 @@ module Battleship
 
     private
 
-    # Хід гравця: стріляє, доки влучає. Повертає :win, :quit або nil (промах — черга комп'ютера).
     def player_turn
       show_boards
       loop do
         @output.print PROMPT
         line = @input.gets
-        return :quit if line.nil? # введення закінчилось
+        return :quit if line.nil?
 
         text = line.scrub.strip
         return :quit if text.casecmp?("q")
@@ -52,7 +49,7 @@ module Battleship
           result = @computer_board.fire(row, col)
         rescue GameError => e
           @output.puts "Помилка: #{e.message}"
-          next # той самий хід: просимо ввести координати ще раз
+          next
         end
 
         @output.puts "Ваш постріл #{Coordinates.to_text(row, col)}: #{describe(result, @computer_board, row, col)}"
@@ -63,7 +60,6 @@ module Battleship
       end
     end
 
-    # Хід комп'ютера: стріляє, доки влучає. Повертає :loss або nil (промах — черга гравця).
     def computer_turn
       loop do
         row, col = @computer.choose_target(@player_board)
@@ -91,10 +87,9 @@ module Battleship
       when :loss then @output.puts "Поразка: комп'ютер знищив усі ваші кораблі."
       else @output.puts "Гру завершено достроково."
       end
-      show_boards(reveal: true) # показуємо, де стояли кораблі комп'ютера
+      show_boards(reveal: true)
     end
 
-    # Обидва поля поруч: ліворуч своє, праворуч — комп'ютера
     def show_boards(reveal: false)
       left = ["   Ваше поле (кораблів: #{@player_board.ships_left})"] +
              @player_board.render(show_ships: true)
